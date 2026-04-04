@@ -1,0 +1,22 @@
+---
+const { title, description, tags, link } = Astro.props;
+---
+
+<div class="bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800 hover:border-emerald-500/50 transition-all group">
+  <h3 class="text-xl font-bold mb-2 text-white group-hover:text-emerald-400 transition-colors">
+    {title}
+  </h3>
+  <p class="text-zinc-400 mb-4 leading-relaxed">
+    {description}
+  </p>
+  <div class="flex flex-wrap gap-2 mb-6">
+    {tags.map((tag) => (
+      <span class="text-[10px] uppercase tracking-wider bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-md border border-emerald-500/20">
+        {tag}
+      </span>
+    ))}
+  </div>
+  <a href={link} class="text-white text-sm font-bold flex items-center gap-2 hover:gap-3 transition-all">
+    Ver proyecto <span class="text-emerald-400">→</span>
+  </a>
+</div>

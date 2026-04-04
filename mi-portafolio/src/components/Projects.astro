@@ -1,0 +1,32 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+const projects = [
+  {
+    title: "E-Commerce Black",
+    description: "Tienda de ropa con modo oscuro nativo y pagos con Stripe.",
+    tags: ["React", "Next.js", "Tailwind"],
+    link: "#"
+  },
+  {
+    title: "SaaS Dashboard",
+    description: "Panel de control para analíticas en tiempo real con gráficas.",
+    tags: ["Astro", "TypeScript", "Vite"],
+    link: "#"
+  },
+  {
+    title: "SaaS Dashboard",
+    description: "Panel de control para analíticas en tiempo real con gráficas.",
+    tags: ["Astro", "TypeScript", "Vite"],
+    link: "#"
+  }
+];
+---
+<section id="proyectos" class="py-20 border-t border-zinc-800">
+  <h2 class="text-3xl font-bold mb-10 text-white">
+    Proyectos <span class="text-emerald-400">Destacados</span>
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {projects.map((item) => <ProjectCard {...item} />)}
+  </div>
+</section>
