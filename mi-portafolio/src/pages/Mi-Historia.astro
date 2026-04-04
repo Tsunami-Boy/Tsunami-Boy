@@ -3,6 +3,10 @@ import MainLayout from '../layouts/MainLayout.astro';
 import { Image } from 'astro:assets';
 
 const images = import.meta.glob('/src/assets/history/*.{jpeg,jpg,png,gif}');
+const color_letra = "text-blue-500";
+const color_hover_borde = "hover:border-blue-600/40";
+const color_borde = "border-blue-600/40";
+const color_fondo = "bg-blue-500/5";
 
 const hitos = [
   {
@@ -10,7 +14,7 @@ const hitos = [
     title: "Nacimiento",
     description: "Todo comenzó en Puente Alto, Chile, donde bajo el resguardo de un 9 de diciembre, mi madre Patricia me dio la bienvenida al mundo como su primer hijo, marcando el inicio de mi historia.",
     icon: "👶",
-    imgName: "2007.png" // Nombre exacto del archivo en la carpeta
+    imgName: "2002.jpeg"
   },
   {
     year: "2007",
@@ -29,30 +33,30 @@ const hitos = [
   {
     year: "2021",
     title: "USM",
-    description: "Ingreso a la Universidad Técnica Federico Santa María. Forjando la mente de un Ingeniero Civil Informático.",
+    description: "Ingresar a la UTFSM fue un golpe de realidad que transformó mi visión académica y personal. Más allá de las aulas, me llevo el valor de la comunidad Sansana: el aprendizaje junto a grandes profesores, la amistad de mis compañeros y la satisfacción de haber aportado como ayudante, coordinador y parte del Centro de Alumnos. Una etapa que no solo fortaleció mi conocimiento, sino también mis lazos con las personas.",
     icon: "🎓",
-    imgName: "2007.png"
+    imgName: "2021.jpg"
   },
   {
     year: "2023",
     title: "HOSMET",
-    description: "Aplicación de estrategia operativa en entornos reales de alta exigencia.",
+    description: "Mi paso por Hosmet comenzó como un reemplazo y se extendió por 2 años gracias a mi proactividad y capacidad de aprendizaje. Se me asignó la responsabilidad de gestionar a más de 150 funcionarios, resolviendo directamente temas de contratos, remuneraciones y asistencia; una experiencia invaluable de inmersión en el mundo laboral real.",
     icon: "🏥",
-    imgName: "2007.png"
+    imgName: "2023.jpeg"
   },
   {
     year: "2025",
     title: "BICE",
-    description: "Estratega Operacional. Liderando proyectos de ML y optimización de procesos financieros.",
+    description: "Realicé mi práctica profesional en BICEVIDA durante el desafiante proceso de su fusión en BICE. Enfocado en Machine Learning, Agentes y descripción de gráficos, mi autonomía me permitió proponer y cumplir entregables semanales con excelentes resultados; una experiencia clave que consolidó mi capacidad de innovación en un entorno de alta complejidad.",
     icon: "🏦",
-    imgName: "2007.png"
+    imgName: "2025.jpeg"
   },
   {
     year: "Actualidad",
     title: "Estratega & Developer",
-    description: "Construyendo el futuro de la ingeniería informática con cada línea de código y cada decisión estratégica.",
+    description: "Hoy me encuentro enfocado al 100% en mi memoria de título y en el desarrollo de la Feria de Software, equilibrando la exigencia académica con mis roles en ayudantías y el Centro de Alumnos. Sin descuidar el deporte, mi familia y mis amigos, encaro este proceso con la convicción de que será un año extraordinario de crecimiento y cierre de etapa.",
     icon: "⚡",
-    imgName: "2007.png"
+    imgName: "2026.jpeg"
   }
 ];
 ---
@@ -60,12 +64,12 @@ const hitos = [
 <MainLayout title="Mi Historia | Benjamín">
   <section class="py-24 max-w-5xl mx-auto px-6">
     <div class="text-center mb-24">
-      <h1 class="text-7xl font-bold text-white mb-6">Mi <span class="text-emerald-400 font-extrabold tracking-tighter">Historia</span></h1>
+      <h1 class="text-7xl font-bold text-white mb-6">Mi <span class={`${color_letra} font-extrabold tracking-tighter`}>Historia</span></h1>
       <p class="text-zinc-500 text-2xl max-w-2xl mx-auto font-light">Una línea de tiempo desde mis raíces hasta la ingeniería estratégica.</p>
     </div>
 
     <div class="relative">
-      <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-gradient-to-b from-emerald-500/50 via-zinc-800 to-transparent"></div>
+      <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-gradient-to-b from-blue-500/50 via-zinc-800 to-blue-500/10"></div>
 
       {hitos.map((hito, index) => {
         // Buscamos la imagen correspondiente en el objeto 'images'
@@ -73,14 +77,14 @@ const hitos = [
         if (!images[imagePath]) throw new Error(`"${imagePath}" no existe en src/assets/history/`);
         
         return (
-          <div class={`mb-24 flex justify-between items-center w-full ${index % 2 === 0 ? 'flex-row-reverse' : ''}`}>
+          <div class={`mb-10 flex justify-between items-center w-full ${index % 2 === 0 ? 'flex-row-reverse' : ''}`}>
             <div class="w-[42%] hidden md:block"></div>
             
             <div class="z-10 flex items-center bg-black border border-zinc-800 w-14 h-14 rounded-full justify-center shadow-[0_0_20px_rgba(16,185,129,0.1)]">
               <span class="text-2xl">{hito.icon}</span>
             </div>
 
-            <div class="bg-zinc-900/30 border border-zinc-800/50 p-4 rounded-[2.5rem] w-full md:w-[42%] hover:border-emerald-500/40 transition-all duration-500 group backdrop-blur-md">
+            <div class={`bg-zinc-900/30 border border-zinc-800/50 p-4 rounded-[2.5rem] w-full md:w-[42%] ${color_hover_borde} transition-all duration-500 group backdrop-blur-md`}>
               
               <div class="w-full h-48 overflow-hidden rounded-[2rem] mb-6 bg-zinc-800">
                 <Image 
@@ -93,8 +97,8 @@ const hitos = [
               </div>
 
               <div class="px-3 pb-2">
-                <span class="text-emerald-400 font-black text-xs tracking-widest uppercase">{hito.year}</span>
-                <h3 class="text-white font-bold text-2xl mt-1 mb-2 group-hover:text-emerald-400 transition-colors tracking-tight">{hito.title}</h3>
+                <span class={`${color_letra} font-black text-xs tracking-widest uppercase`}>{hito.year}</span>
+                <h3 class={`text-white font-bold text-2xl mt-1 mb-2 group-hover:${color_letra} transition-colors tracking-tight`}>{hito.title}</h3>
                 <p class="text-zinc-400 leading-relaxed text-sm font-light italic">{hito.description}</p>
               </div>
             </div>

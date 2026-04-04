@@ -29,3 +29,35 @@ const { title = "Mi Portafolio" } = Astro.props;
 
   </body>
 </html>
+
+<style is:global>
+  /* 1. Ancho de la barra */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  /* 2. Fondo de la barra (el carril) */
+  ::-webkit-scrollbar-track {
+    background: #09090b; /* Zinc 950 (negro casi total) */
+  }
+
+  /* 3. El tirador (la parte que se mueve) */
+  ::-webkit-scrollbar-thumb {
+    background: #27272a; /* Zinc 800 inicial */
+    border-radius: 20px;
+    border: 2px solid #09090b; /* Crea un efecto de separación elegante */
+    transition: all 0.3s ease;
+  }
+
+  /* 4. Efecto al pasar el mouse o scrollear */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6; /* Tu azul blue-500 */
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); /* Glow azul */
+  }
+
+  /* Firefox (Soporte limitado pero limpio) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #27272a #09090b;
+  }
+</style>

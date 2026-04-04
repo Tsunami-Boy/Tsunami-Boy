@@ -27,6 +27,12 @@ const projects = [
 ];
 
 export default function ProjectCarousel() {
+  const color_letra = "text-blue-500";
+  const color_hover_borde = "hover:border-blue-600/40";
+  const color_borde = "border-blue-600/40";
+  const color_fondo_llamativo = "bg-blue-500";
+  const color_fondo = "bg-blue-500/5";
+
   const [index, setIndex] = useState(1); 
 
   const handleCardClick = (i) => setIndex(i);
@@ -37,9 +43,9 @@ export default function ProjectCarousel() {
       {/* Título de la Sección */}
       <div className="text-center mb-16">
         <h2 className="text-5xl font-bold text-white mb-4">
-          Proyectos <span className="text-emerald-400">Destacados</span>
+          Proyectos <span className={color_letra}>Destacados</span>
         </h2>
-        <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+        <div className={`h-1 w-20 ${color_fondo_llamativo} mx-auto rounded-full`}></div>
       </div>
 
       <div className="relative flex items-center justify-center w-full h-[550px]">
@@ -75,7 +81,7 @@ export default function ProjectCarousel() {
                     />
                     <div className="absolute top-6 left-6 flex flex-wrap gap-2 pr-6">
                       {project.tags.map(tag => (
-                        <span key={tag} className="text-[10px] font-black uppercase tracking-widest bg-black/70 backdrop-blur-md text-emerald-400 px-3 py-1.5 rounded-full border border-emerald-500/30">
+                        <span key={tag} className={`text-[10px] font-black uppercase tracking-widest bg-black/70 backdrop-blur-md ${color_letra} px-3 py-1.5 rounded-full border ${color_borde}`}>
                           {tag}
                         </span>
                       ))}
@@ -86,7 +92,7 @@ export default function ProjectCarousel() {
                     <h3 className="text-3xl font-bold text-white tracking-tight">
                       {project.title}
                     </h3>
-                    <p className="text-emerald-500/60 text-xs font-bold mt-2 uppercase tracking-widest">
+                    <p className={`${color_letra} text-xs font-bold mt-2 uppercase tracking-widest`}>
                       {isCenter ? "Click para ver detalles" : "Ver Proyecto"}
                     </p>
                   </div>
@@ -106,7 +112,7 @@ export default function ProjectCarousel() {
               key={i}
               onClick={() => handleCardClick(i)}
               className={`h-1.5 rounded-full transition-all duration-500 ${
-                index === i ? 'w-10 bg-emerald-500' : 'w-2 bg-zinc-800'
+                index === i ? 'w-10 '+color_fondo_llamativo : 'w-2 bg-zinc-800'
               }`}
             />
           ))}
@@ -118,8 +124,8 @@ export default function ProjectCarousel() {
           className="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300 font-medium"
         >
           <span>Todos mis proyectos</span>
-          <div className="p-2 border border-zinc-800 rounded-full group-hover:border-emerald-500 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-400">
+          <div className="p-2 border border-zinc-800 rounded-full group-hover:border-blue-500 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={color_letra}>
               <path d="M5 12h14m-7-7 7 7-7 7"/>
             </svg>
           </div>
