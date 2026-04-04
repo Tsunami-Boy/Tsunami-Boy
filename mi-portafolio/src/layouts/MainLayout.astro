@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+const { title = "Mi Portafolio" } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+    
+    <nav class="p-6 border-b border-slate-800 flex justify-between items-center">
+      <span class="font-bold text-xl text-sky-400">Benjamín.dev</span>
+      <div class="space-x-4">
+        <a href="/" class="hover:text-sky-400 transition">Inicio</a>
+        <a href="/proyectos" class="hover:text-sky-400 transition">Proyectos</a>
+      </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-10">
+      <slot />
+    </main>
+
+    <footer class="p-6 border-t border-slate-800 text-center text-slate-500 text-sm">
+      &copy; 2026 - Construido con Astro y Tailwind
+    </footer>
+
+  </body>
+</html>
