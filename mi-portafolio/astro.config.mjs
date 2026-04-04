@@ -3,8 +3,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  integrations: [react()],
+  integrations: [react()], 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss()], 
+    optimizeDeps: {
+      include: ['framer-motion', 'react', 'react-dom'],
+    },
   },
 });
