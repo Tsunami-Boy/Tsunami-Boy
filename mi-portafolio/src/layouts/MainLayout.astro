@@ -1,30 +1,43 @@
 ---
 import '../styles/global.css';
 const { title = "Mi Portafolio" } = Astro.props;
+
+// Usamos nuestra variable de color estrella
+const color_accent = "text-blue-500";
 ---
 
-<html lang="es">
+<html lang="es" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
   </head>
-  <body class="bg-black text-slate-100 min-h-screen flex flex-col">
+  <body class="bg-black text-slate-100 min-h-screen flex flex-col selection:bg-blue-500/30">
     
-    <nav class="p-6 border-b border-slate-800 flex justify-between items-center">
-      <span class="font-bold text-xl text-emerald-500">Benjamín D. J.</span>
-      <div class="space-x-4">
-        <a href="/" class="hover:text-sky-400 transition">Inicio</a>
-        <a href="/proyectos" class="hover:text-sky-400 transition">Proyectos</a>
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-black/70 border-b border-zinc-800/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <span class={`font-bold text-lg md:text-xl ${color_accent} tracking-tighter`}>
+            Benjamín D. J.
+          </span>
+          
+          <div class="flex items-center gap-4 md:gap-8 text-sm md:text-base font-medium">
+            <a href="/" class="text-zinc-400 hover:text-white transition-colors">Inicio</a>
+            <a href="/proyectos" class="text-zinc-400 hover:text-white transition-colors">Proyectos</a>
+            <a href="/historia" class="text-zinc-400 hover:text-white transition-colors">Historia</a>
+          </div>
+        </div>
       </div>
     </nav>
 
-    <main class="flex-grow max-w-5xl mx-auto w-full p-10">
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 py-8 md:px-10 md:py-16">
       <slot />
     </main>
 
-    <footer class="p-6 border-t border-slate-800 text-center text-slate-500 text-sm">
-      &copy; 2026 - Construido con Astro y Tailwind
+    <footer class="py-8 border-t border-zinc-900 text-center">
+      <p class="text-zinc-600 text-xs md:text-sm tracking-wide">
+        &copy; 2026 — Diseñado con enfoque estratégico
+      </p>
     </footer>
 
   </body>
