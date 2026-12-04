@@ -1,9 +1,35 @@
-# Documentation
+# Tsunami-Boy
 
-Next commands should be run in the terminal with the current working directory set to **/empty**.
+Portafolio personal hecho con Astro, React y Tailwind CSS. Todo el código vive en la carpeta `mi-portafolio/`.
 
-Run the dev server with *npm run dev*.
+## Estructura
 
-Stop the server with *Ctrl + C*.
+- `README.md`, `.gitignore`: archivos de la raíz.
+- `mi-portafolio/`: el proyecto Astro (`src/`, `astro.config.mjs`, `package.json`).
 
-The app will be available at <http://localhost:3000>.
+## Instalar
+
+```bash
+cd mi-portafolio
+npm install
+```
+
+## Desarrollo
+
+Desde `mi-portafolio/`:
+
+```bash
+npm run dev
+```
+
+El sitio queda disponible en <http://localhost:4321>. Detén el servidor con *Ctrl + C*.
+
+## Build
+
+Desde `mi-portafolio/`:
+
+```bash
+npm run build
+```
+
+La salida queda en `mi-portafolio/dist/`. Para probarla localmente: `npm run preview`.
