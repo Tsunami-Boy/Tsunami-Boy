@@ -5,7 +5,7 @@ Portafolio personal hecho con Astro, React y Tailwind CSS. Todo el código vive 
 ## Estructura
 
 - `README.md`, `.gitignore`: archivos de la raíz.
-- `mi-portafolio/`: el proyecto Astro (`src/`, `public/`, `package.json`).
+- `mi-portafolio/`: el proyecto Astro (`src/`, `astro.config.mjs`, `package.json`).
 
 ## Instalar
 
