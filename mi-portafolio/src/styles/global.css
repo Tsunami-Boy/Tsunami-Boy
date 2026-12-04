@@ -1,1 +1,2 @@
+/* Tailwind v4 se activa con este import y el plugin de Vite (ver astro.config.mjs). */
 @import "tailwindcss";
