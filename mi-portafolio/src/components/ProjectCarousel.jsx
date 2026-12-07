@@ -129,15 +129,22 @@ export default function ProjectCarousel({ t }) {
 
       {/* Navegación Inferior */}
       <div className="flex flex-col items-center gap-8 md:gap-12 mt-8">
-        <div className="flex gap-2">
-          {projects.map((_, i) => (
+        <div className="flex gap-1" role="group" aria-label={t.headingPre + ' ' + t.headingHighlight}>
+          {projects.map((project, i) => (
             <button
-              key={i}
+              key={project.id}
+              type="button"
               onClick={() => handleCardClick(i)}
-              className={`h-1 rounded-full transition-all duration-500 ${
-                index === i ? 'w-8 '+color_fondo_llamativo : 'w-2 bg-surface2'
-              }`}
-            />
+              aria-label={project.title}
+              aria-current={index === i ? 'true' : undefined}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+            >
+              <span
+                className={`block h-1 rounded-full transition-all duration-500 ${
+                  index === i ? 'w-8 '+color_fondo_llamativo : 'w-2 bg-surface2'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
