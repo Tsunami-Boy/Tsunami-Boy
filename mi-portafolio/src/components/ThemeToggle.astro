@@ -1,0 +1,27 @@
+---
+// Selector de tema: cambia html[data-theme] y guarda la elección en localStorage ("theme").
+---
+<label class="flex items-center">
+  <span class="sr-only">Tema</span>
+  <select
+    id="theme-select"
+    aria-label="Tema"
+    class="bg-surface text-fg border border-line rounded-full px-2 py-1 text-xs md:text-sm cursor-pointer focus:outline-none focus:border-accent"
+  >
+    <option value="dark">Oscuro</option>
+    <option value="light">Claro</option>
+    <option value="colorblind">Daltonismo</option>
+  </select>
+</label>
+
+<script is:inline>
+  (function () {
+    var select = document.getElementById("theme-select");
+    if (!select) return;
+    select.value = document.documentElement.getAttribute("data-theme") || "dark";
+    select.addEventListener("change", function () {
+      document.documentElement.setAttribute("data-theme", select.value);
+      try { localStorage.setItem("theme", select.value); } catch (e) {}
+    });
+  })();
+</script>
