@@ -10,6 +10,8 @@ export default {
     projects: "Projects",
     history: "Story",
     switchLabel: "Change language",
+    themeLabel: "Theme",
+    themeNames: { dark: "Dark", light: "Light", colorblind: "Colorblind" },
   },
   footer: "© 2026 — Designed with a strategic focus",
   hero: {

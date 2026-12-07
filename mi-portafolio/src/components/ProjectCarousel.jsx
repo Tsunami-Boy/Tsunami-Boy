@@ -61,7 +61,7 @@ export default function ProjectCarousel({ t }) {
       
       {/* Título Responsivo */}
       <div className="text-center mb-8 md:mb-16 px-4">
-        <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+        <h2 className="text-3xl md:text-5xl font-bold text-white light:text-zinc-950 mb-4">
           {t.headingPre} <span className={color_letra}>{t.headingHighlight}</span>
         </h2>
         <div className={`h-1 w-16 md:w-20 ${color_fondo_llamativo} mx-auto rounded-full`}></div>
@@ -146,7 +146,7 @@ export default function ProjectCarousel({ t }) {
           className="group flex items-center gap-3 text-subtle hover:text-fg transition-colors text-sm md:text-base font-medium"
         >
           <span>{t.allProjects}</span>
-          <div className="p-1.5 border border-zinc-800 rounded-full group-hover:border-blue-500 transition-colors">
+          <div className="p-1.5 border border-zinc-800 light:border-zinc-300 rounded-full group-hover:border-blue-500 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={color_letra}>
               <path d="M5 12h14m-7-7 7 7-7 7"/>
             </svg>

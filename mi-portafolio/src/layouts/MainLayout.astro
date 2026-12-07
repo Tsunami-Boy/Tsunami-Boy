@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { getT, localePath } from '../i18n/index.js';
 const { lang = 'es', title, altPath = '/' } = Astro.props;
 const t = getT(lang);
@@ -11,31 +12,52 @@ const otherHref = localePath(otherLang, altPath);
 const color_accent = "text-accent";
 ---
 
-<html lang={t.meta.htmlLang} class="scroll-smooth">
+<html lang={t.meta.htmlLang} class="scroll-smooth" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
+    <script is:inline>
+      // Aplica el tema guardado antes de pintar para evitar parpadeo
+      (function () {
+        var t = "dark";
+        try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+        if (["dark", "light", "colorblind"].indexOf(t) === -1) t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
   </head>
   <body class="bg-page text-fg min-h-screen flex flex-col selection:bg-accent/30">
     
-    <nav class="sticky top-0 z-50 backdrop-blur-md bg-black/70 border-b border-zinc-800/50">
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-page/70 border-b border-line/50">
       <div class="w-full px-4 md:px-10">
-        <div class="flex justify-between items-center h-16">
-          <span class={`font-bold text-lg md:text-xl ${color_accent} tracking-tighter`}>
+        <div class="flex flex-wrap items-center justify-between gap-y-2 py-2 md:h-16 md:py-0">
+          <span class={`font-bold text-lg md:text-xl whitespace-nowrap ${color_accent} tracking-tighter`}>
             Benjamín D. J.
           </span>
-          
-          <div class="flex items-center gap-4 md:gap-8 text-sm md:text-base font-medium">
-            <a href={localePath(lang, '/')} class="text-zinc-400 hover:text-white transition-colors">{t.nav.home}</a>
-            <a href={localePath(lang, '/proyectos')} class="text-zinc-400 hover:text-white transition-colors">{t.nav.projects}</a>
-            <a href={localePath(lang, '/historia')} class="text-zinc-400 hover:text-white transition-colors">{t.nav.history}</a>
+
+          <!-- Móvil: idioma y tema junto al logo; los enlaces bajan a una segunda fila -->
+          <div class="order-2 md:order-3 md:ml-8 flex items-center gap-2 md:gap-3">
             <a
               href={otherHref}
               hreflang={otherLang}
               aria-label={t.nav.switchLabel}
-              class="language-switch border border-zinc-700 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:border-blue-500 transition-colors"
-            >{otherLang}</a>
+              class="language-switch inline-flex items-center gap-2 border border-line rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest text-muted hover:text-fg hover:border-accent transition-colors"
+            >
+              {otherLang === 'es' ? (
+                <svg aria-hidden="true" focusable="false" width="20" height="14" viewBox="0 0 3 2" class="w-5 h-3.5 rounded-[2px] shrink-0"><rect width="3" height="2" fill="#AA151B" /><rect y="0.5" width="3" height="1" fill="#F1BF00" /></svg>
+              ) : (
+                <svg aria-hidden="true" focusable="false" width="20" height="14" viewBox="0 0 60 40" class="w-5 h-3.5 rounded-[2px] shrink-0"><rect width="60" height="40" fill="#012169" /><path d="M0,0 60,40 M60,0 0,40" stroke="#fff" stroke-width="8" /><path d="M0,0 60,40 M60,0 0,40" stroke="#C8102E" stroke-width="3" /><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="13" /><path d="M30,0V40M0,20H60" stroke="#C8102E" stroke-width="8" /></svg>
+              )}
+              <span>{otherLang}</span>
+            </a>
+            <ThemeToggle lang={lang} />
+          </div>
+
+          <div class="order-3 md:order-2 md:ml-auto w-full md:w-auto flex items-center justify-center gap-6 md:gap-8 text-sm md:text-base font-medium">
+            <a href={localePath(lang, '/')} class="text-muted hover:text-fg transition-colors">{t.nav.home}</a>
+            <a href={localePath(lang, '/proyectos')} class="text-muted hover:text-fg transition-colors">{t.nav.projects}</a>
+            <a href={localePath(lang, '/historia')} class="text-muted hover:text-fg transition-colors">{t.nav.history}</a>
           </div>
         </div>
       </div>
@@ -45,8 +67,8 @@ const color_accent = "text-accent";
       <slot />
     </main>
 
-    <footer class="py-8 border-t border-zinc-900 text-center">
-      <p class="text-zinc-600 text-xs md:text-sm tracking-wide">
+    <footer class="py-8 border-t border-zinc-900 light:border-zinc-300 text-center">
+      <p class="text-zinc-600 light:text-zinc-600 text-xs md:text-sm tracking-wide">
         {t.footer}
       </p>
     </footer>
