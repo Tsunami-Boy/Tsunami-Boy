@@ -1,8 +1,8 @@
 ---
-const color_letra = "text-blue-500";
-const color_hover_borde = "hover:border-blue-600/40";
-const color_borde = "border-blue-600/40";
-const color_fondo = "bg-blue-500/5";
+const color_letra = "text-accent";
+const color_hover_borde = "hover:border-accent/40";
+const color_borde = "border-accent/40";
+const color_fondo = "bg-accent/5";
 ---
 <section class="py-12 md:py-24">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -10,9 +10,9 @@ const color_fondo = "bg-blue-500/5";
     <div class="flex flex-col gap-6">
       <h2 class={`${color_letra} font-black text-xs md:text-sm uppercase tracking-[0.3em]`}>Perfil Profesional</h2>
       
-      <div class="space-y-4 text-zinc-400 text-base md:text-lg leading-relaxed font-light md:text-justify">
+      <div class="space-y-4 text-muted text-base md:text-lg leading-relaxed font-light md:text-justify">
         <p>
-          Como <strong class="text-white">Ingeniero Civil Informático</strong>, no solo construyo software; diseño soluciones que optimizan la operatividad de negocios complejos. Mi enfoque combina el rigor técnico con una mentalidad de <strong class="text-white">Estratega de Gestión</strong>.
+          Como <strong class="text-fg">Ingeniero Civil Informático</strong>, no solo construyo software; diseño soluciones que optimizan la operatividad de negocios complejos. Mi enfoque combina el rigor técnico con una mentalidad de <strong class="text-fg">Estratega de Gestión</strong>.
         </p>
         <p>
           Me especializo en transformar datos crudos y procesos ineficientes en sistemas inteligentes y escalables, asegurando que cada línea de código aporte directamente a los objetivos estratégicos de la organización.
@@ -20,7 +20,7 @@ const color_fondo = "bg-blue-500/5";
       </div>
 
       <div class="flex gap-4 mt-2 md:mt-4">
-        <a href="/Mi-Historia" class="text-white font-bold flex items-center gap-2 group text-sm md:text-base">
+        <a href="/Mi-Historia" class="text-fg font-bold flex items-center gap-2 group text-sm md:text-base">
           Ver mi historia completa 
           <span class={`${color_letra} group-hover:translate-x-2 transition-transform`}>→</span>
         </a>
@@ -28,38 +28,38 @@ const color_fondo = "bg-blue-500/5";
     </div>
 
     <div class="grid grid-cols-2 gap-3 md:gap-4">
-      <div class={`col-span-2 bg-zinc-900/50 border border-zinc-800 p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] flex items-center gap-4 md:gap-6 ${color_hover_borde} transition-colors group`}>
+      <div class={`col-span-2 bg-surface/50 border border-line p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] flex items-center gap-4 md:gap-6 ${color_hover_borde} transition-colors group`}>
         <div class={`${color_fondo} p-3 md:p-4 rounded-2xl text-2xl md:text-3xl group-hover:scale-110 transition-transform`}>🚀</div>
         <div>
-          <span class="block text-xl md:text-2xl font-bold text-white">+1 Año</span>
-          <span class="text-zinc-500 text-xs md:text-sm italic">Liderando desarrollo y gestiones</span>
+          <span class="block text-xl md:text-2xl font-bold text-fg">+1 Año</span>
+          <span class="text-subtle text-xs md:text-sm italic">Liderando desarrollo y gestiones</span>
         </div>
       </div>
 
-      <div class={`bg-zinc-900/50 border border-zinc-800 p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${color_hover_borde} transition-colors`}>
+      <div class={`bg-surface/50 border border-line p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${color_hover_borde} transition-colors`}>
         <span class={`${color_letra} font-bold text-[10px] md:text-xs uppercase tracking-widest`}>Stack</span>
         <div class="mt-3 md:mt-4 flex flex-wrap gap-1.5">
           {["React", "Next", "Astro", "Tailwind", "AWS", "SQL"].map((tech) => (
-            <span class="bg-zinc-800/50 text-zinc-400 px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-zinc-700/30">{tech}</span>
+            <span class="bg-surface2/50 text-muted px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-line/30">{tech}</span>
           ))}
-          <span class="text-zinc-600 text-[9px] font-bold">...y más</span>
+          <span class="text-faint text-[9px] font-bold">...y más</span>
         </div>
       </div>
 
-      <div class={`bg-zinc-900/50 border border-zinc-800 p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${color_hover_borde} transition-colors`}>
+      <div class={`bg-surface/50 border border-line p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${color_hover_borde} transition-colors`}>
         <span class={`${color_letra} font-bold text-[10px] md:text-xs uppercase tracking-widest`}>Lenguajes</span>
         <div class="mt-3 md:mt-4 flex flex-wrap gap-1.5">
           {["Python", "C++", "TS", "Go", "PHP"].map((lang) => (
-            <span class="bg-zinc-800/50 text-zinc-400 px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-zinc-700/30">{lang}</span>
+            <span class="bg-surface2/50 text-muted px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-line/30">{lang}</span>
           ))}
         </div>
       </div>
 
-      <div class={`col-span-2 bg-gradient-to-br from-blue-500/10 to-transparent border ${color_borde} p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem]`}>
-        <span class="text-white font-medium text-xs md:text-sm flex items-center gap-2">
+      <div class={`col-span-2 bg-gradient-to-br from-accent/10 to-transparent border ${color_borde} p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem]`}>
+        <span class="text-fg font-medium text-xs md:text-sm flex items-center gap-2">
           <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
           </span>
           Disponible para Proyectos y Consultorías
         </span>

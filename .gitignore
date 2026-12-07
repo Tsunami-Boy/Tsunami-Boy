@@ -13,11 +13,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
 
 # Variables de entorno (¡SECRETOS! Nunca los subas)
 .env
-.env.production
-.env.local
+.env.*
+!.env.example
 
 # Archivos del sistema (basura de Mac o Windows)
 .DS_Store
