@@ -1,26 +1,21 @@
 ---
 import '../styles/global.css';
-import ThemeToggle from '../components/ThemeToggle.astro';
-const { title = "Mi Portafolio" } = Astro.props;
+import { getT, localePath } from '../i18n/index.js';
+const { lang = 'es', title, altPath = '/' } = Astro.props;
+const t = getT(lang);
+const pageTitle = title ?? t.meta.defaultTitle;
+const otherLang = lang === 'en' ? 'es' : 'en';
+const otherHref = localePath(otherLang, altPath);
 
 // Usamos nuestra variable de color estrella
 const color_accent = "text-accent";
 ---
 
-<html lang="es" class="scroll-smooth" data-theme="dark">
+<html lang={t.meta.htmlLang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <script is:inline>
-      // Aplica el tema guardado antes de pintar para evitar parpadeo
-      (function () {
-        var t = "dark";
-        try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
-        if (["dark", "light", "colorblind"].indexOf(t) === -1) t = "dark";
-        document.documentElement.setAttribute("data-theme", t);
-      })();
-    </script>
+    <title>{pageTitle}</title>
   </head>
   <body class="bg-page text-fg min-h-screen flex flex-col selection:bg-accent/30">
     
@@ -30,16 +25,17 @@ const color_accent = "text-accent";
           <span class={`font-bold text-lg md:text-xl ${color_accent} tracking-tighter`}>
             Benjamín D. J.
           </span>
-
-          <!-- En móvil el selector queda junto al logo y los enlaces bajan a una segunda fila -->
-          <div class="order-2 md:order-3 md:ml-8">
-            <ThemeToggle />
-          </div>
-
-          <div class="order-3 md:order-2 md:ml-auto w-full md:w-auto flex items-center justify-center gap-6 md:gap-8 text-sm md:text-base font-medium">
-            <a href="/" class="text-muted hover:text-fg transition-colors">Inicio</a>
-            <a href="/proyectos" class="text-muted hover:text-fg transition-colors">Proyectos</a>
-            <a href="/historia" class="text-muted hover:text-fg transition-colors">Historia</a>
+          
+          <div class="flex items-center gap-4 md:gap-8 text-sm md:text-base font-medium">
+            <a href={localePath(lang, '/')} class="text-zinc-400 hover:text-white transition-colors">{t.nav.home}</a>
+            <a href={localePath(lang, '/proyectos')} class="text-zinc-400 hover:text-white transition-colors">{t.nav.projects}</a>
+            <a href={localePath(lang, '/historia')} class="text-zinc-400 hover:text-white transition-colors">{t.nav.history}</a>
+            <a
+              href={otherHref}
+              hreflang={otherLang}
+              aria-label={t.nav.switchLabel}
+              class="language-switch border border-zinc-700 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:border-blue-500 transition-colors"
+            >{otherLang}</a>
           </div>
         </div>
       </div>
@@ -49,9 +45,9 @@ const color_accent = "text-accent";
       <slot />
     </main>
 
-    <footer class="py-8 border-t border-line text-center">
-      <p class="text-faint text-xs md:text-sm tracking-wide">
-        &copy; 2026 — Diseñado con enfoque estratégico
+    <footer class="py-8 border-t border-zinc-900 text-center">
+      <p class="text-zinc-600 text-xs md:text-sm tracking-wide">
+        {t.footer}
       </p>
     </footer>
 

@@ -27,7 +27,7 @@ const projects = [
   },
 ];
 
-export default function ProjectCarousel() {
+export default function ProjectCarousel({ t }) {
   // Configuración de colores (Azul Eléctrico)
   const color_letra = "text-accent";
   const color_borde = "border-accent/40";
@@ -61,8 +61,8 @@ export default function ProjectCarousel() {
       
       {/* Título Responsivo */}
       <div className="text-center mb-8 md:mb-16 px-4">
-        <h2 className="text-3xl md:text-5xl font-bold text-fg mb-4">
-          Proyectos <span className={color_letra}>Destacados</span>
+        <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+          {t.headingPre} <span className={color_letra}>{t.headingHighlight}</span>
         </h2>
         <div className={`h-1 w-16 md:w-20 ${color_fondo_llamativo} mx-auto rounded-full`}></div>
       </div>
@@ -117,7 +117,7 @@ export default function ProjectCarousel() {
                       {project.title}
                     </h3>
                     <p className={`${color_letra} text-[10px] md:text-xs font-bold mt-1 md:mt-2 uppercase tracking-widest`}>
-                      {isCenter ? "Ver detalles" : "Explorar"}
+                      {isCenter ? t.viewDetails : t.explore}
                     </p>
                   </div>
                 </div>
@@ -145,8 +145,8 @@ export default function ProjectCarousel() {
           href="/proyectos" 
           className="group flex items-center gap-3 text-subtle hover:text-fg transition-colors text-sm md:text-base font-medium"
         >
-          <span>Todos los proyectos</span>
-          <div className="p-1.5 border border-line rounded-full group-hover:border-accent transition-colors">
+          <span>{t.allProjects}</span>
+          <div className="p-1.5 border border-zinc-800 rounded-full group-hover:border-blue-500 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={color_letra}>
               <path d="M5 12h14m-7-7 7 7-7 7"/>
             </svg>
