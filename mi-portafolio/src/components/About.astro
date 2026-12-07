@@ -7,13 +7,13 @@ const color_hover_borde = "hover:border-blue-600/40";
 const color_borde = "border-blue-600/40";
 const color_fondo = "bg-blue-500/5";
 ---
-<section class="py-12 md:py-24 max-w-6xl mx-auto px-4 md:px-6">
+<section class="py-12 md:py-24">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
     
     <div class="flex flex-col gap-6">
       <h2 class={`${color_letra} font-black text-xs md:text-sm uppercase tracking-[0.3em]`}>{t.heading}</h2>
       
-      <div class="space-y-4 text-zinc-400 text-base md:text-lg leading-relaxed font-light md:text-justify">
+      <div class="space-y-4 text-muted text-base md:text-lg leading-relaxed font-light md:text-justify">
         <p>
           {t.p1Pre} <strong class="text-white">{t.p1Role1}</strong>{t.p1Mid} <strong class="text-white">{t.p1Role2}</strong>{t.p1Post}
         </p>
@@ -31,7 +31,7 @@ const color_fondo = "bg-blue-500/5";
     </div>
 
     <div class="grid grid-cols-2 gap-3 md:gap-4">
-      <div class={`col-span-2 bg-zinc-900/50 border border-zinc-800 p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] flex items-center gap-4 md:gap-6 ${color_hover_borde} transition-colors group`}>
+      <div class={`col-span-2 bg-surface/50 border border-line p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem] flex items-center gap-4 md:gap-6 ${color_hover_borde} transition-colors group`}>
         <div class={`${color_fondo} p-3 md:p-4 rounded-2xl text-2xl md:text-3xl group-hover:scale-110 transition-transform`}>🚀</div>
         <div>
           <span class="block text-xl md:text-2xl font-bold text-white">{t.experienceYears}</span>
@@ -43,7 +43,7 @@ const color_fondo = "bg-blue-500/5";
         <span class={`${color_letra} font-bold text-[10px] md:text-xs uppercase tracking-widest`}>{t.stack}</span>
         <div class="mt-3 md:mt-4 flex flex-wrap gap-1.5">
           {["React", "Next", "Astro", "Tailwind", "AWS", "SQL"].map((tech) => (
-            <span class="bg-zinc-800/50 text-zinc-400 px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-zinc-700/30">{tech}</span>
+            <span class="bg-surface2/50 text-muted px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-line/30">{tech}</span>
           ))}
           <span class="text-zinc-600 text-[9px] font-bold">{t.andMore}</span>
         </div>
@@ -53,16 +53,16 @@ const color_fondo = "bg-blue-500/5";
         <span class={`${color_letra} font-bold text-[10px] md:text-xs uppercase tracking-widest`}>{t.languages}</span>
         <div class="mt-3 md:mt-4 flex flex-wrap gap-1.5">
           {["Python", "C++", "TS", "Go", "PHP"].map((lang) => (
-            <span class="bg-zinc-800/50 text-zinc-400 px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-zinc-700/30">{lang}</span>
+            <span class="bg-surface2/50 text-muted px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-line/30">{lang}</span>
           ))}
         </div>
       </div>
 
-      <div class={`col-span-2 bg-gradient-to-br from-blue-500/10 to-transparent border ${color_borde} p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem]`}>
-        <span class="text-white font-medium text-xs md:text-sm flex items-center gap-2">
+      <div class={`col-span-2 bg-gradient-to-br from-accent/10 to-transparent border ${color_borde} p-5 md:p-6 rounded-[1.5rem] md:rounded-[2rem]`}>
+        <span class="text-fg font-medium text-xs md:text-sm flex items-center gap-2">
           <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
           </span>
           {t.available}
         </span>

@@ -8,3 +8,73 @@
 html {
   font-family: var(--font-sans);
 }
+
+/* Paleta por tema. Cambiar el tema = cambiar html[data-theme]. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #09090b;
+  --surface: #18181b;
+  --surface2: #27272a;
+  --line: #27272a;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --subtle: #8b8b94;
+  --faint: #71717a;
+  --accent: #3b82f6;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #fafafa;
+  --surface: #ffffff;
+  --surface2: #e4e4e7;
+  --line: #d4d4d8;
+  --fg: #18181b;
+  --muted: #3f3f46;
+  --subtle: #52525b;
+  --faint: #636369;
+  --accent: #1d4ed8;
+}
+
+/* Daltonismo: base oscura de alto contraste con acento naranja/azul de la paleta Okabe-Ito
+   (distinguible en deuteranopía, protanopía y tritanopía). */
+:root[data-theme="colorblind"] {
+  color-scheme: dark;
+  --page: #000000;
+  --surface: #121212;
+  --surface2: #2a2a2a;
+  --line: #4a4a4a;
+  --fg: #ffffff;
+  --muted: #d0d0d0;
+  --subtle: #b8b8b8;
+  --faint: #a0a0a0;
+  --accent: #e69f00;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+}
+
+/* Barra de scroll con la paleta del tema */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--page); }
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 20px;
+  border: 2px solid var(--page);
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+* { scrollbar-width: thin; scrollbar-color: var(--line) var(--page); }
