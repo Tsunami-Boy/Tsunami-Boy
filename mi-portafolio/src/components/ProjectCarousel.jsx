@@ -57,7 +57,7 @@ export default function ProjectCarousel({ t }) {
   const handleCardClick = (i) => setIndex(i);
 
   return (
-    <section className="py-12 md:py-24 overflow-hidden flex flex-col items-center bg-page w-full">
+    <section id="proyectos" className="py-12 md:py-24 overflow-hidden flex flex-col items-center bg-page w-full">
       
       {/* Título Responsivo */}
       <div className="text-center mb-8 md:mb-16 px-4">
@@ -142,7 +142,7 @@ export default function ProjectCarousel({ t }) {
         </div>
 
         <a 
-          href="/proyectos" 
+          href="#proyectos" 
           className="group flex items-center gap-3 text-subtle hover:text-fg transition-colors text-sm md:text-base font-medium"
         >
           <span>{t.allProjects}</span>
