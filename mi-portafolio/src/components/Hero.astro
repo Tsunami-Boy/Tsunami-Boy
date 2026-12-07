@@ -1,19 +1,22 @@
 ---
+import { getT } from '../i18n/index.js';
+const { lang = 'es' } = Astro.props;
+const t = getT(lang).hero;
 const color_letra = "text-blue-500";
 ---
 
 <section class="py-16 md:py-32 flex flex-col items-center gap-6 md:gap-10 px-4">
   <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white text-center leading-[1.1] text-balance">
-    Ingeniero Civil Informático 
+    {t.title} 
     <span class="block mt-2"> <span class={`${color_letra} font-extrabold italic`}>
-        Estratega Operacional
+        {t.subtitle}
       </span>
     </span>
   </h1>
   
   <p class="text-zinc-400 text-lg md:text-2xl lg:text-3xl max-w-4xl leading-relaxed text-center font-light text-pretty">
-    Transformando experiencias novedosas en 
-    <span class="text-white font-medium">proyectos modernos</span>
+    {t.taglinePre} 
+    <span class="text-white font-medium">{t.taglineHighlight}</span>
   </p>
 
   <div class="mt-4 animate-bounce opacity-50">
