@@ -64,6 +64,9 @@ html {
   --color-accent: var(--accent);
 }
 
+/* Variante para tema claro: light:text-zinc-700 solo aplica con html[data-theme="light"] */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 /* Barra de scroll con la paleta del tema */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--page); }
