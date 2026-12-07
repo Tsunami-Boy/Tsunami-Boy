@@ -42,8 +42,15 @@ const color_accent = "text-accent";
               href={otherHref}
               hreflang={otherLang}
               aria-label={t.nav.switchLabel}
-              class="language-switch border border-line rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest text-muted hover:text-fg hover:border-accent transition-colors"
-            >{otherLang}</a>
+              class="language-switch inline-flex items-center gap-2 border border-line rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest text-muted hover:text-fg hover:border-accent transition-colors"
+            >
+              {otherLang === 'es' ? (
+                <svg aria-hidden="true" focusable="false" width="20" height="14" viewBox="0 0 3 2" class="w-5 h-3.5 rounded-[2px] shrink-0"><rect width="3" height="2" fill="#AA151B" /><rect y="0.5" width="3" height="1" fill="#F1BF00" /></svg>
+              ) : (
+                <svg aria-hidden="true" focusable="false" width="20" height="14" viewBox="0 0 60 40" class="w-5 h-3.5 rounded-[2px] shrink-0"><rect width="60" height="40" fill="#012169" /><path d="M0,0 60,40 M60,0 0,40" stroke="#fff" stroke-width="8" /><path d="M0,0 60,40 M60,0 0,40" stroke="#C8102E" stroke-width="3" /><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="13" /><path d="M30,0V40M0,20H60" stroke="#C8102E" stroke-width="8" /></svg>
+              )}
+              <span>{otherLang}</span>
+            </a>
             <ThemeToggle lang={lang} />
           </div>
 
