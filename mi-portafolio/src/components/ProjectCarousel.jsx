@@ -56,6 +56,17 @@ export default function ProjectCarousel({ t }) {
 
   const handleCardClick = (i) => setIndex(i);
 
+  // Umbral de arrastre: 60px de desplazamiento (o velocidad > 500px/s)
+  const SWIPE_THRESHOLD = 60;
+  const handleDragEnd = (_, info) => {
+    const { offset: dx, velocity } = info;
+    if (dx.x <= -SWIPE_THRESHOLD || velocity.x < -500) {
+      setIndex((n) => (n + 1) % projects.length);
+    } else if (dx.x >= SWIPE_THRESHOLD || velocity.x > 500) {
+      setIndex((n) => (n - 1 + projects.length) % projects.length);
+    }
+  };
+
   return (
     <section id="proyectos" className="py-12 md:py-24 overflow-hidden flex flex-col items-center bg-page w-full">
       
@@ -68,7 +79,15 @@ export default function ProjectCarousel({ t }) {
       </div>
 
       {/* Contenedor del Carrusel */}
-      <div className="relative flex items-center justify-center w-full h-[400px] md:h-[550px]">
+      <motion.div
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.2}
+        dragMomentum={false}
+        onDragEnd={handleDragEnd}
+        style={{ touchAction: 'pan-y' }}
+        className="relative flex items-center justify-center w-full h-[400px] md:h-[550px]"
+      >
         <AnimatePresence initial={false}>
           {projects.map((project, i) => {
             let position = i - index;
@@ -125,7 +144,7 @@ export default function ProjectCarousel({ t }) {
             );
           })}
         </AnimatePresence>
-      </div>
+      </motion.div>
 
       {/* Navegación Inferior */}
       <div className="flex flex-col items-center gap-8 md:gap-12 mt-8">
