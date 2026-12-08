@@ -2,7 +2,7 @@
 import { getT, localePath } from '../i18n/index.js';
 const { lang = 'es' } = Astro.props;
 const t = getT(lang).about;
-const color_letra = "text-blue-500 light:text-blue-700";
+const color_letra = "text-accent";
 const color_hover_borde = "hover:border-blue-600/40";
 const color_borde = "border-blue-600/40";
 const color_fondo = "bg-blue-500/5";
@@ -35,7 +35,7 @@ const color_fondo = "bg-blue-500/5";
         <div class={`${color_fondo} p-3 md:p-4 rounded-2xl text-2xl md:text-3xl group-hover:scale-110 transition-transform`}>🚀</div>
         <div>
           <span class="block text-xl md:text-2xl font-bold text-white light:text-zinc-950">{t.experienceYears}</span>
-          <span class="text-zinc-500 light:text-zinc-700 text-xs md:text-sm italic">{t.experienceText}</span>
+          <span class="text-subtle text-xs md:text-sm italic">{t.experienceText}</span>
         </div>
       </div>
 
@@ -45,7 +45,7 @@ const color_fondo = "bg-blue-500/5";
           {["React", "Next", "Astro", "Tailwind", "AWS", "SQL"].map((tech) => (
             <span class="bg-surface2/50 text-muted px-2 py-0.5 rounded text-[9px] md:text-[10px] border border-line/30">{tech}</span>
           ))}
-          <span class="text-zinc-600 light:text-zinc-700 text-[9px] font-bold">{t.andMore}</span>
+          <span class="text-subtle text-[9px] font-bold">{t.andMore}</span>
         </div>
       </div>
 

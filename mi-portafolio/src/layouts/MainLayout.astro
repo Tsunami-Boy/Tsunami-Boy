@@ -32,7 +32,7 @@ const color_accent = "text-accent";
     <nav class="sticky top-0 z-50 backdrop-blur-md bg-page/70 border-b border-line/50">
       <div class="w-full px-4 md:px-10">
         <div class="flex flex-wrap items-center justify-between gap-y-2 py-2 md:h-16 md:py-0">
-          <span class={`font-bold text-lg md:text-xl whitespace-nowrap ${color_accent} tracking-tighter`}>
+          <span id="nav-name" class={`nav-name font-bold text-lg md:text-xl whitespace-nowrap ${color_accent} tracking-tighter`}>
             Benjamín D. J.
           </span>
 
@@ -54,10 +54,10 @@ const color_accent = "text-accent";
             <ThemeToggle lang={lang} />
           </div>
 
-          <div class="order-3 md:order-2 md:ml-auto w-full md:w-auto flex items-center justify-center gap-6 md:gap-8 text-sm md:text-base font-medium">
-            <a href={localePath(lang, '/')} class="text-muted hover:text-fg transition-colors">{t.nav.home}</a>
-            <a href={localePath(lang, '/proyectos')} class="text-muted hover:text-fg transition-colors">{t.nav.projects}</a>
-            <a href={localePath(lang, '/historia')} class="text-muted hover:text-fg transition-colors">{t.nav.history}</a>
+          <div class="order-3 md:order-2 md:ml-auto w-full md:w-auto flex items-center justify-center gap-1 md:gap-4 text-sm md:text-base font-medium">
+            <a href={localePath(lang, '/')} class="inline-flex items-center justify-center min-h-11 min-w-11 px-3 text-muted hover:text-fg transition-colors">{t.nav.home}</a>
+            <a href={localePath(lang, '/#proyectos')} class="inline-flex items-center justify-center min-h-11 min-w-11 px-3 text-muted hover:text-fg transition-colors">{t.nav.projects}</a>
+            <a href={localePath(lang, '/Mi-Historia')} class="inline-flex items-center justify-center min-h-11 min-w-11 px-3 text-muted hover:text-fg transition-colors">{t.nav.history}</a>
           </div>
         </div>
       </div>
@@ -68,10 +68,29 @@ const color_accent = "text-accent";
     </main>
 
     <footer class="py-8 border-t border-zinc-900 light:border-zinc-300 text-center">
-      <p class="text-zinc-600 light:text-zinc-600 text-xs md:text-sm tracking-wide">
+      <p class="text-subtle text-xs md:text-sm tracking-wide">
         {t.footer}
       </p>
     </footer>
 
+    <script is:inline>
+      // El nombre aparece en el navbar cuando el nombre grande del Hero sale del viewport
+      (function () {
+        var name = document.getElementById("nav-name");
+        var hero = document.querySelector("[data-hero-name]");
+        if (!name) return;
+        if (!hero || !("IntersectionObserver" in window)) { name.style.opacity = "1"; return; }
+        new IntersectionObserver(function (e) {
+          name.style.opacity = e[0].isIntersecting ? "0" : "1";
+        }).observe(hero);
+      })();
+    </script>
   </body>
 </html>
+
+<style is:global>
+  .nav-name { opacity: 0; transition: opacity 300ms ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-name { transition: none; }
+  }
+</style>

@@ -6,7 +6,7 @@ import { getT } from '../i18n/index.js';
 const { lang = 'es' } = Astro.props;
 
 const images = import.meta.glob('/src/assets/history/*.{jpeg,jpg,png,gif}');
-const color_letra = "text-blue-500 light:text-blue-700";
+const color_letra = "text-accent";
 const color_hover_borde = "hover:border-blue-600/40";
 
 const t = getT(lang).history;
@@ -26,33 +26,33 @@ const hitos = t.milestones.map((m, i) => ({ ...m, ...meta[i] }));
   <section class="py-12 md:py-24 max-w-5xl mx-auto px-4 md:px-6">
     
     <div class="text-center mb-16 md:mb-24">
-      <h1 class="text-4xl md:text-7xl font-bold text-white light:text-zinc-950 mb-6">
+      <h1 class="text-4xl md:text-7xl font-bold text-fg mb-6">
         {t.headingPre} <span class={`${color_letra} font-extrabold tracking-tighter`}>{t.headingHighlight}</span>
       </h1>
-      <p class="text-zinc-500 light:text-zinc-700 text-lg md:text-2xl max-w-2xl mx-auto font-light">
+      <p class="text-subtle text-lg md:text-2xl max-w-2xl mx-auto font-light">
         {t.subtitle}
       </p>
     </div>
 
     <div class="relative">
-      <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full w-px bg-gradient-to-b from-blue-500/50 via-zinc-800 to-transparent"></div>
+      <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full border-l-2 border-line"></div>
 
       {hitos.map((hito, index) => {
         const imagePath = `/src/assets/history/${hito.imgName}`;
         if (!images[imagePath]) throw new Error(`"${imagePath}" no existe`);
         
         return (
-          <div class={`relative mb-16 md:mb-24 flex flex-col md:flex-row justify-between items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+          <div class={`reveal relative mb-16 md:mb-24 flex flex-col md:flex-row justify-between items-center w-full ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
             
             <div class="hidden md:block w-[42%]"></div>
             
-            <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 z-10 flex items-center bg-black light:bg-white border border-zinc-800 light:border-zinc-300 w-10 h-10 md:w-14 md:h-14 rounded-full justify-center shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+            <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 z-10 flex items-center bg-page border border-line w-10 h-10 md:w-14 md:h-14 rounded-full justify-center shadow-[0_0_15px_rgba(59,130,246,0.2)]">
               <span class="text-xl md:text-2xl">{hito.icon}</span>
             </div>
 
-            <div class={`ml-12 md:ml-0 bg-zinc-900/30 light:bg-white border border-zinc-800/50 light:border-zinc-300 p-4 md:p-6 rounded-[2rem] md:rounded-[2.5rem] w-[calc(100%-3rem)] md:w-[42%] ${color_hover_borde} transition-all duration-500 group backdrop-blur-md shadow-xl`}>
+            <div class={`ml-12 md:ml-0 bg-surface/60 border border-line p-4 md:p-6 rounded-[2rem] md:rounded-[2.5rem] w-[calc(100%-3rem)] md:w-[42%] ${color_hover_borde} transition-all duration-500 group backdrop-blur-md shadow-xl`}>
               
-              <div class="w-full h-40 md:h-48 overflow-hidden rounded-[1.5rem] md:rounded-[2rem] mb-6 bg-zinc-800 light:bg-zinc-200">
+              <div class="w-full h-40 md:h-48 overflow-hidden rounded-[1.5rem] md:rounded-[2rem] mb-6 bg-surface2">
                 <Image 
                   src={images[imagePath]()} 
                   alt={hito.title} 
@@ -63,11 +63,11 @@ const hitos = t.milestones.map((m, i) => ({ ...m, ...meta[i] }));
               </div>
 
               <div class="px-2 md:px-3">
-                <span class={`${color_letra} font-black text-[10px] md:text-xs tracking-widest uppercase`}>{hito.year}</span>
-                <h3 class={`text-white light:text-zinc-950 font-bold text-xl md:text-2xl mt-1 mb-2 group-hover:${color_letra} transition-colors tracking-tight`}>
+                <span class={`year ${color_letra} block font-black text-3xl md:text-4xl tracking-tight`}>{hito.year}</span>
+                <h3 class={`text-fg font-bold text-xl md:text-2xl mt-1 mb-2 group-hover:${color_letra} transition-colors tracking-tight`}>
                   {hito.title}
                 </h3>
-                <p class="text-zinc-400 light:text-zinc-700 leading-relaxed text-xs md:text-sm font-light italic">
+                <p class="text-muted leading-relaxed text-sm font-light italic">
                   {hito.description}
                 </p>
               </div>
@@ -79,6 +79,38 @@ const hitos = t.milestones.map((m, i) => ({ ...m, ...meta[i] }));
   </section>
 </MainLayout>
 
-<style>
-  /* Limpiamos el CSS manual y usamos clases de Tailwind en su lugar para mayor control */
+<style is:global>
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js-reveal .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((el) => io.observe(el));
+  }
+</script>
